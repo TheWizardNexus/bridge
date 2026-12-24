@@ -43,3 +43,27 @@ def test_package_extension_builds_clean_cws_and_firefox_archives(tmp_path: Path)
         ff_manifest = json.loads(zf.read("manifest.json").decode("utf-8"))
         assert ff_manifest["manifest_version"] == 3
         assert ff_manifest["browser_specific_settings"]["gecko"]["id"] == "twin-bridge@roshi.local"
+
+
+def test_docs_ga4_privacy_safe_and_extension_excluded() -> None:
+    root = Path(__file__).resolve().parent.parent
+    docs_dir = root / "docs"
+    ext_dir = root / "extension"
+    ga4_id = "G-NS8QS2R5ZC"
+
+    ga4_js = (docs_dir / "ga4.js").read_text(encoding="utf-8")
+    assert ga4_id in ga4_js
+    assert "allow_google_signals: false" in ga4_js
+    assert "allow_ad_personalization_signals: false" in ga4_js
+    assert "window.location.origin + window.location.pathname" in ga4_js
+
+    expected_pages = ("index.html", "setup.html", "architecture.html", "privacy.html")
+    for page in expected_pages:
+        html = (docs_dir / page).read_text(encoding="utf-8")
+        assert f"https://www.googletagmanager.com/gtag/js?id={ga4_id}" in html
+        assert '<script src="ga4.js" defer></script>' in html
+
+    for ext_html in ext_dir.rglob("*.html"):
+        text = ext_html.read_text(encoding="utf-8")
+        assert "googletagmanager.com" not in text
+        assert ga4_id not in text
