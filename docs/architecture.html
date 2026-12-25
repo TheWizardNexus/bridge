@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NS8QS2R5ZC"></script>
   <script src="ga4.js" defer></script>
+  <script src="nav.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -20,7 +21,11 @@
         <img class="brand-mark" src="assets/logo.png" alt="TWiN's Bridge emblem" width="44" height="44">
         <span class="brand-copy"><b>TWiN's Bridge</b><small>The Wizard Nexus · Local Browser Bridge</small></span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
         <a href="setup.html">Setup</a>
         <a href="architecture.html" aria-current="page">Architecture</a>
