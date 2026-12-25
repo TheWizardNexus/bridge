@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Universal local Manifest V3 browser bridge for The Wizard Nexus (TWiN) &amp; Roshi ecosystem</strong><br>
   Simple, smooth local browser bridge · Universal web access + Domain Blocklist · Multi-profile &amp; multi-account ready · Cross-browser Chromium &amp; Firefox support<br>
-  <a href="https://chromewebstore.google.com/detail/twins-bridge/gmpmdmlkfahikkbffkclhcfnklmmgahe">Chrome Web Store</a> · <a href="https://bridge.thewizardnexus.com/">Website &amp; Docs</a> · <a href="https://bridge.thewizardnexus.com/privacy.html">Privacy Policy</a> · <a href="https://github.com/TheWizardNexus/bridge/issues">Issues</a>
+  <a href="https://chromewebstore.google.com/detail/twins-bridge/gmpmdmlkfahikkbffkclhcfnklmmgahe">Chrome Web Store</a> · <a href="https://bridge.thewizardnexus.com/">Website &amp; Docs</a> · <a href="https://bridge.thewizardnexus.com/privacy.html">Privacy Policy</a> · <a href="https://thewizardnexus.com/technology.html">TWiN Tech Hub</a> · <a href="https://github.com/TheWizardNexus/bridge/issues">Issues</a>
 </p>
 
 ---
@@ -83,10 +83,22 @@ pytest tests -v
 
 ## Security & Privacy Architecture
 
-- **100% Local**: Zero remote analytics, zero third-party SDKs, and zero off-device transmissions.
+- **100% Local (Extension & Native Host)**: The browser extension and native host contain zero remote analytics, zero third-party SDKs, and zero off-device transmissions.
 - **No External Web Access to the Bridge**: Regular web pages have zero API access (`externally_connectable` omitted).
 - **Loopback Bearer Auth + Constant-Time Verification**: All local hub communication between `native_host/twin_bridge_host.py`, `roshi-server-manager-mcp`, and MCP clients validates a per-installation secret stored strictly outside repositories in `<TWiN/Roshi-MCP>/shared/twin_bridge_auth.json` (`0600` on POSIX).
 - **Zero-PII Repository**: All test fixtures, documentation, and examples use synthetic placeholders (`example.com`, `Jane Doe`).
+
+## The Wizard Nexus (TWiN) & Roshi Ecosystem
+
+TWiN's Bridge is part of the local-first, human-controlled tooling ecosystem built by [The Wizard Nexus (TWiN)](https://thewizardnexus.com/):
+
+- [TWiN Tech Hub](https://thewizardnexus.com/technology.html): Overview of live custom domains, apps, and open-source tools
+- [Roshi Environment Storefront](https://roshi.thewizardnexus.com/): Catalog and licensing for the local Roshi MCP suite
+- [TWiN's Bridge Docs](https://bridge.thewizardnexus.com/): Setup, architecture, and privacy documentation
+- [Redress](https://redress.thewizardnexus.com/) and [Sentinel](https://sentinel.thewizardnexus.com/): Legal, accountability, and civic advocacy platforms
+- [PreCrisis](https://precrisis.ai/): Local-first crisis support and behavioral-health safety platform
+- [Zen Sentry Foundation (ZSF)](https://zsf.thewizardnexus.com/): 501(c)(3) Veteran-owned Texas nonprofit supporting AI safety and community resilience
+- [RIAEvangelist on GitHub](https://github.com/RIAEvangelist): Open-source Roshi MCP repositories
 
 ## License
 
